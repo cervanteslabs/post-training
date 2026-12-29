@@ -7,7 +7,7 @@ The first training mix for the 1B model is open for discussion. If you’re revi
 | Conversation and instruction following | [ALIA-2606-SFT](datasets/alia-2606-sft.md), [smol-smoltalk](datasets/smol-smoltalk.md) | [OASST1 CA](https://huggingface.co/datasets/projecte-aina/oasst1_ca), [OASST2 GL](https://huggingface.co/datasets/proxectonos/oasst2_gl), [HiTZ Magpie EU](https://huggingface.co/datasets/HiTZ/Magpie-Llama-3.1-8B-Instruct-Filtered-translated-1M) | Rebuild OASST threads using `parent_id`. Check translations and language switches with native speakers. |
 | Math and reasoning | [OpenMathInstruct-2](datasets/openmathinstruct-2.md), [ALIA’s translated OpenR1](datasets/alia-2606-sft.md) | — | Compare solution lengths by difficulty. Check that translated problems still make sense without diagrams. |
 | Code generation | — | [Self-OSS-Instruct](https://huggingface.co/datasets/bigcode/self-oss-instruct-sc2-exec-filter-50k) | Test the Python answers independently. Check for duplicates under `self-oss-instruct` in smol-smoltalk. |
-| Tool calling | — | [ALIA-2606-SFT-fc](https://huggingface.co/datasets/BSC-LT/ALIA-2606-SFT-fc) | Count Spanish examples and validate tool arguments. Include requests that need no tool. The mix already includes xLAM. |
+| Tool calling | [ALIA-2606-SFT-fc](datasets/alia-2606-sft-fc.md) | — | Verify third-party licenses/TDM; normalize xLAM schemas and review flagged arguments, language labels, and no-tool rows. |
 
 ## A possible first comparison
 
