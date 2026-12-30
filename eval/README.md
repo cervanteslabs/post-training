@@ -41,6 +41,17 @@ uv run python rescore.py results/qwen3-0.6b.jsonl
 | Task | What it asks for | Levels |
 |---|---|---|
 | [`paths`](tasks/paths.py) | Shortest path in a grid with walls | 0 to 4: paths of 1, 2, 4, 6 and 10 moves |
+| [`arithmetic`](tasks/arithmetic.py) | Integer addition in Spanish | 0–1: three digits with zero or one carry. 2–5: six digits with zero, one, three isolated or three chained carries. |
+
+### Addition
+
+Both operands and the result have the same number of digits. Columns are numbered from zero at the units digit. Level 4 produces carries in columns 0, 2 and 4. In level 5 a carry starts in column 0, 1 or 2 and propagates through two columns whose digit pairs each sum to nine. This also produces two adjacent zeros in the result. These zeros are a pattern the model could exploit, so the two levels differ in more than carry propagation.
+
+Use the same `Answer:` marker as the other tasks. Only unsigned decimal digits are accepted after the shared answer extraction step.
+
+```bash
+uv run --extra vllm python run.py --tasks arithmetic --thinking --problems 5 --samples 4 --out results/arithmetic-quick
+```
 
 ## Add a task
 
